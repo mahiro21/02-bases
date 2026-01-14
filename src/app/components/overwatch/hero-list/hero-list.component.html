@@ -1,0 +1,21 @@
+<h3>{{listName()}} </h3>
+
+
+    <ul class="list-group">
+      @for (character of characters(); track character.id; let idx = $index) {
+      <li class="list-group-item bg-secondary">
+        <span class="text-white">Nombre:<strong> {{ character.name}} </strong> -
+          Salud: <strong class="text-white">{{character.health}}</strong> -
+          @if (character.armor > 0) {
+          <span>Armadura: <strong class="text-warning">{{character.armor}}</strong> -</span>
+          }
+          Rol: <strong>{{character.role}}</strong>
+          {{character.health + character.armor}} / <strong
+            [class.text-danger]="character.currentHP < (character.health + character.armor)*(0.25)"
+            [class.text-warning]="character.currentHP < (character.health + character.armor)*(0.50)  && character.currentHP > (character.health + character.armor)*(0.25)"
+            [class.text-info]="character.currentHP < (character.health + character.armor)*(0.75) && character.currentHP > (character.health + character.armor)*(0.50)"
+            [class.text-success]="character.currentHP > (character.health + character.armor)*(0.75)">{{character.currentHP}}</strong>
+        </span>
+      </li>
+      }
+    </ul>

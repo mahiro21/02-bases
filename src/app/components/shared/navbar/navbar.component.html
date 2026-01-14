@@ -1,0 +1,35 @@
+<nav>
+
+  <style>
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background-color: #212121;
+      color: white;
+      padding: 10 px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+
+    }
+
+    nav a.active {
+      color: aqua;
+    }
+
+  </style>
+
+  <a routerLink="/"
+  routerLinkActive ="active"
+  [routerLinkActiveOptions]="{exact: true}"
+  >Contador</a>
+
+  <a [routerLink]="['/hero']" [routerLinkActive]="'active'">Hero</a>
+
+
+<a [routerLink]="['/overwatch']" [routerLinkActive]="'active'">Overwatch</a>
+
+<a [routerLink]="['/overwatch2']" [routerLinkActive]="'active'">Overwatch 2</a>
+</nav>

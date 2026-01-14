@@ -1,0 +1,13 @@
+<h3>{{formName()}}</h3>
+    <input type="text" class="form-control" placeholder="Nombre" [value]="this.characterForm().name"
+      (change)="this.characterForm().name = txtName.value" #txtName>
+    <input type="number" class="form-control mt-2" placeholder="puntos de salud" [value]="this.characterForm().health"
+      (change)="this.characterForm().health = numHealth.valueAsNumber" #numHealth>
+    <input type="number" class="form-control mt-2" placeholder="puntos de armadura" [value]="this.characterForm().armor"
+      (change)="this.characterForm().armor = numArmor.valueAsNumber" #numArmor>
+    <input type="text" class="form-control mt-2" placeholder="rol" [value]="this.characterForm().role"
+      (change)="this.characterForm().role = txtRol.value" #txtRol>
+    <input type="number" class="form-control mt-2" placeholder="puntos de vida tras combate"
+      [value]="this.characterForm().currentHP" (change)="this.characterForm().currentHP=numCurrentHP.valueAsNumber"
+      #numCurrentHP>
+    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Reclutar</button>

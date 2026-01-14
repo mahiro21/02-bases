@@ -1,0 +1,17 @@
+<h1>Overwatch page</h1>
+<hr>
+
+<section class="row">
+
+  <div class="col-12 col-sm-6">
+    <overwatch-hero-add [formName]="'Reclutar heroe:'" (newCharacter)="overwatchService.addCharacter($event)"></overwatch-hero-add>
+  </div>
+
+  <div class="col-12 col-sm-6">
+    <overwatch-hero-list
+    listName="Listado de heroes"
+     [characters]="overwatchService.characters()"/>
+
+  </div>
+
+</section>

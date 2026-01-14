@@ -1,0 +1,43 @@
+<h1>Overwatch page</h1>
+<hr>
+
+<section class="row">
+
+  <div class="col-12 col-sm-6">
+    <h3>Reclutar heroe:</h3>
+    <input type="text" class="form-control" placeholder="Nombre" [value]="this.newCharacter().name"
+      (change)="this.newCharacter().name = txtName.value" #txtName>
+    <input type="number" class="form-control mt-2" placeholder="puntos de salud" [value]="this.newCharacter().health"
+      (change)="this.newCharacter().health = numHealth.valueAsNumber" #numHealth>
+    <input type="number" class="form-control mt-2" placeholder="puntos de armadura" [value]="this.newCharacter().armor"
+      (change)="this.newCharacter().armor = numArmor.valueAsNumber" #numArmor>
+    <input type="text" class="form-control mt-2" placeholder="rol" [value]="this.newCharacter().role"
+      (change)="this.newCharacter().role = txtRol.value" #txtRol>
+    <input type="number" class="form-control mt-2" placeholder="puntos de vida tras combate"
+      [value]="this.newCharacter().currentHP" (change)="this.newCharacter().currentHP=numCurrentHP.valueAsNumber"
+      #numCurrentHP>
+    <button (click)="addCharacter()" class="mt-2 btn btn-primary">Reclutar</button>
+  </div>
+
+  <div class="col-12 col-sm-6">
+
+    <ul class="list-group">
+      @for (character of characters(); track character.id; let idx = $index) {
+      <li class="list-group-item bg-secondary">
+        <span class="text-white">Nombre:<strong> {{ character.name}} </strong> -
+          Puntos de salud: <strong class="text-white">{{character.health}}</strong> -
+          @if (character.armor > 0) {
+          <span>Puntos de armadura: <strong class="text-warning">{{character.armor}}</strong> -</span>
+          }
+          Rol: <strong>{{character.role}}</strong>
+          Puntos de vida tras combate: <strong [class.text-danger]="character.currentHP < 100"
+            [class.text-warning]="character.currentHP >= 100 && character.currentHP < 200"
+            [class.text-info]="character.currentHP >= 200 && character.currentHP < 300"
+            [class.text-success]="character.currentHP >= 300">{{character.currentHP}}</strong>
+        </span>
+      </li>
+      }
+    </ul>
+  </div>
+
+</section>
